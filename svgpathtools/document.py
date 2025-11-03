@@ -435,10 +435,8 @@ class Document:
             if self.original_filepath is None: # created from empty Document
                 orig_name, ext = 'unnamed', '.svg'
             else:
-                orig_name, ext = \
-                    os.path.splitext(os.path.basename(self.original_filepath))
+                pass
             tmp_name = orig_name + '_' + str(time()).replace('.', '-') + ext
-            filepath = os.path.join(gettempdir(), tmp_name)
 
         # write to a (by default temporary) file
         with open(filepath, 'w') as output_svg:
