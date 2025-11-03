@@ -217,7 +217,7 @@ def flattened_paths_from_group(group_to_flatten, root, recursive=True,
         return (id(x) in desired_groups) and group_filter(x)
 
     def desired_path_filter(x):
-        return (id(x) not in ignore_paths) and path_filter(x)
+        return path_filter(x) and (id(x) not in ignore_paths)
 
     return flattened_paths(root, desired_group_filter, desired_path_filter,
                            path_conversions, group_search_xpath)
